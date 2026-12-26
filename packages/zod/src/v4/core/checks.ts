@@ -38,16 +38,16 @@ export const $ZodCheck: core.$constructor<$ZodCheck<any>> = /*@__PURE__*/ core.$
   }
 );
 
-/** Default `when` for size-based checks: run only on non-nullish values with a `size`. */
+/** Default `when` for size-based checks: run only on non-nullish values with a numeric `size`. */
 const _whenHasSize = (payload: schemas.ParsePayload): boolean => {
   const val = payload.value;
-  return !util.nullish(val) && (val as any).size !== undefined;
+  return !util.nullish(val) && typeof (val as any).size === "number";
 };
 
-/** Default `when` for length-based checks: run only on non-nullish values with a `length`. */
+/** Default `when` for length-based checks: run only on non-nullish values with a numeric `length`. */
 const _whenHasLength = (payload: schemas.ParsePayload): boolean => {
   const val = payload.value;
-  return !util.nullish(val) && (val as any).length !== undefined;
+  return !util.nullish(val) && typeof (val as any).length === "number";
 };
 
 ///////////////////////////////////////
